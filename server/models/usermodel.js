@@ -1,0 +1,39 @@
+
+const mongoose=require("mongoose")
+const schemaUser=new mongoose.Schema({
+username:{
+    type:String,
+    required:true,
+    unique:true,
+    lowercase:true,
+    trim:true
+},
+password:{
+type:String,
+required:true
+},
+email:{
+    type:String,
+    lowercase:true,
+    require:true
+},
+phone:{type:String,
+    require:true},
+roles:{
+    type:String,
+    enum:["User","Admin"],
+default:"User"
+},
+active:{
+    type:Boolean,
+    default:true
+},
+name:{
+    type:String,
+    require:true
+}
+},
+{
+    timestamps:true
+})
+module.exports=mongoose.model("User",schemaUser)
